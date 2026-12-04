@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Trajectoires">
+  <meta name="theme-color" content="#f5f3ee">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Trajectoires — puzzles de physique</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Menu principal -->
+    <section id="screen-menu" class="screen active">
+      <div class="menu-card">
+        <canvas id="menu-art" aria-hidden="true"></canvas>
+        <h1>Trajectoires</h1>
+        <p class="subtitle">Conduis la bille jusqu'au drapeau en plaçant rampes, ressorts, ventilateurs, aimants et portails.</p>
+        <div class="menu-buttons">
+          <button class="btn btn-primary btn-big" id="btn-play">Jouer</button>
+          <button class="btn btn-big" id="btn-sandbox">Bac à sable</button>
+        </div>
+        <p class="menu-stats" id="menu-stats"></p>
+        <button class="btn-link" id="btn-erase">Effacer la progression</button>
+      </div>
+    </section>
+
+    <!-- Sélection des niveaux -->
+    <section id="screen-levels" class="screen">
+      <header class="topbar">
+        <button class="btn btn-icon" id="btn-levels-back" aria-label="Retour">‹</button>
+        <h2>Niveaux</h2>
+        <div class="topbar-right"><span class="pill" id="levels-stats"></span></div>
+      </header>
+      <div class="levels-scroll" id="levels-list"></div>
+    </section>
+
+    <!-- Jeu -->
+    <section id="screen-game" class="screen">
+      <header class="topbar">
+        <button class="btn btn-icon" id="btn-game-back" aria-label="Retour">‹</button>
+        <div class="title-block">
+          <div class="level-title" id="level-title"></div>
+          <div class="level-goal" id="level-goal"></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-tool" id="btn-ball" hidden>Bille : métal</button>
+          <button class="btn btn-tool" id="btn-hint">💡 Indice</button>
+          <button class="btn btn-tool" id="btn-speed" aria-label="Vitesse de simulation">🐢 ×1</button>
+          <button class="btn btn-tool" id="btn-undo">↶ Annuler</button>
+          <button class="btn btn-tool" id="btn-reset">⟲ Réinitialiser</button>
+        </div>
+      </header>
+      <div id="stage">
+        <canvas id="canvas"></canvas>
+        <div id="tip" class="tip" hidden></div>
+        <div id="toast" class="toast"></div>
+        <div id="sim-badge" class="sim-badge" hidden></div>
+      </div>
+      <footer class="tray" id="tray">
+        <div class="inventory" id="inventory"></div>
+        <div class="tray-remove" id="tray-remove">Déposer ici pour retirer</div>
+        <div class="actions">
+          <button class="btn btn-tool btn-restart" id="btn-restart" disabled>↻ Recommencer</button>
+          <button class="btn btn-primary btn-test" id="btn-test">▶ Tester</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Victoire -->
+    <div class="modal" id="modal-win" hidden>
+      <div class="modal-card">
+        <h2 id="win-title">Bravo !</h2>
+        <div class="win-stars" id="win-stars"></div>
+        <p id="win-detail"></p>
+        <p class="win-bonus" id="win-bonus"></p>
+        <p class="win-advice" id="win-advice"></p>
+        <div class="modal-buttons">
+          <button class="btn" id="win-retry">Améliorer</button>
+          <button class="btn" id="win-levels">Niveaux</button>
+          <button class="btn btn-primary" id="win-next">Suivant ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="modal" id="modal-confirm" hidden>
+      <div class="modal-card">
+        <p id="confirm-text"></p>
+        <div class="modal-buttons">
+          <button class="btn" id="confirm-no">Annuler</button>
+          <button class="btn btn-danger" id="confirm-yes">Confirmer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
